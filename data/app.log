@@ -1,0 +1,33 @@
+2026-06-12 13:35:43,573 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.198.133:5000
+2026-06-12 13:35:43,573 INFO [33mPress CTRL+C to quit[0m
+2026-06-12 13:35:43,573 INFO  * Restarting with stat
+2026-06-12 13:35:43,814 WARNING  * Debugger is active!
+2026-06-12 13:35:43,861 INFO  * Debugger PIN: 587-451-335
+2026-06-12 13:39:41,949 INFO 127.0.0.1 - - [12/Jun/2026 13:39:41] "[32mGET / HTTP/1.1[0m" 302 -
+2026-06-12 13:39:42,004 INFO 127.0.0.1 - - [12/Jun/2026 13:39:42] "GET /login HTTP/1.1" 200 -
+2026-06-12 13:39:42,144 INFO 127.0.0.1 - - [12/Jun/2026 13:39:42] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-12 13:39:42,613 INFO 127.0.0.1 - - [12/Jun/2026 13:39:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-06-12 13:40:03,311 INFO 127.0.0.1 - - [12/Jun/2026 13:40:03] "POST /login HTTP/1.1" 200 -
+2026-06-12 13:40:03,382 INFO 127.0.0.1 - - [12/Jun/2026 13:40:03] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-12 13:40:36,419 INFO 127.0.0.1 - - [12/Jun/2026 13:40:36] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-06-12 13:40:36,459 INFO 127.0.0.1 - - [12/Jun/2026 13:40:36] "GET /dashboard HTTP/1.1" 200 -
+2026-06-12 13:40:36,520 INFO 127.0.0.1 - - [12/Jun/2026 13:40:36] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-12 13:45:21,188 INFO track | intact | /home/kali/testfile.txt | Tracked baseline for /home/kali/testfile.txt
+2026-06-12 13:45:21,188 INFO 127.0.0.1 - - [12/Jun/2026 13:45:21] "[32mPOST /add HTTP/1.1[0m" 302 -
+2026-06-12 13:45:21,193 INFO 127.0.0.1 - - [12/Jun/2026 13:45:21] "GET /dashboard HTTP/1.1" 200 -
+2026-06-12 13:45:21,223 INFO 127.0.0.1 - - [12/Jun/2026 13:45:21] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-12 13:45:24,229 INFO verify | intact | /home/kali/testfile.txt | Current hash matches blockchain baseline
+2026-06-12 13:45:24,230 INFO 127.0.0.1 - - [12/Jun/2026 13:45:24] "POST /verify/1 HTTP/1.1" 200 -
+2026-06-12 13:46:00,822 INFO verify | intact | /home/kali/testfile.txt | Current hash matches blockchain baseline
+2026-06-12 13:46:00,822 INFO 127.0.0.1 - - [12/Jun/2026 13:46:00] "POST /verify/1 HTTP/1.1" 200 -
+2026-06-12 13:46:43,693 INFO verify | tampered | /home/kali/testfile.txt | Hash mismatch detected
+2026-06-12 13:46:43,694 INFO 127.0.0.1 - - [12/Jun/2026 13:46:43] "POST /verify/1 HTTP/1.1" 200 -
+2026-06-12 13:46:45,611 INFO verify | tampered | /home/kali/testfile.txt | Hash mismatch detected
+2026-06-12 13:46:45,612 INFO 127.0.0.1 - - [12/Jun/2026 13:46:45] "POST /verify-all HTTP/1.1" 200 -
+2026-06-12 13:46:45,632 INFO 127.0.0.1 - - [12/Jun/2026 13:46:45] "GET /dashboard HTTP/1.1" 200 -
+2026-06-12 13:46:45,751 INFO 127.0.0.1 - - [12/Jun/2026 13:46:45] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-12 13:47:03,770 INFO 127.0.0.1 - - [12/Jun/2026 13:47:03] "GET /history/1 HTTP/1.1" 200 -
+2026-06-12 13:47:03,816 INFO 127.0.0.1 - - [12/Jun/2026 13:47:03] "[36mGET /static/style.css HTTP/1.1[0m" 304 -

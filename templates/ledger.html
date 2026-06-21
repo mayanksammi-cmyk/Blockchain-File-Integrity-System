@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+    <div>
+      <h4 class="mb-1">Full Blockchain Ledger</h4>
+      <div class="small-muted">{% if chain_valid %}Ledger is valid{% else %}Ledger is invalid: {{ chain_message }}{% endif %}</div>
+    </div>
+    <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Back</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Index</th>
+          <th>Timestamp</th>
+          <th>Path</th>
+          <th>File Hash</th>
+          <th>Previous Hash</th>
+          <th>Nonce</th>
+          <th>Block Hash</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in chain %}
+        <tr>
+          <td>{{ block.index }}</td>
+          <td>{{ block.timestamp|ts }}</td>
+          <td class="small">{{ block.file_path }}</td>
+          <td class="small"><code>{{ block.file_hash[:18] }}…</code></td>
+          <td class="small"><code>{{ block.previous_hash[:18] }}…</code></td>
+          <td>{{ block.nonce }}</td>
+          <td class="small"><code>{{ block.block_hash[:18] }}…</code></td>
+          <td>{{ block.action }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

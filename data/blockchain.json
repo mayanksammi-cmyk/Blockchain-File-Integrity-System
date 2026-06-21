@@ -1,0 +1,24 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1781285295.6823628,
+    "file_path": "GENESIS",
+    "file_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": 0,
+    "action": "genesis",
+    "source_root": "",
+    "block_hash": "4a6d75130718c6a416b3f7c2271357d74e06fe4f3d5364a5d6e64de52b6d5f1a"
+  },
+  {
+    "index": 1,
+    "timestamp": 1781286320.6389425,
+    "file_path": "/home/kali/testfile.txt",
+    "file_hash": "e47a41409bfac1f636273a20277cf12f2256fc9413dfe6e47e1fb5fbc5b2c48c",
+    "previous_hash": "4a6d75130718c6a416b3f7c2271357d74e06fe4f3d5364a5d6e64de52b6d5f1a",
+    "nonce": 85547,
+    "action": "baseline",
+    "source_root": "/home/kali/testfile.txt",
+    "block_hash": "000067189b3ed949484459e958253270fecfb71334a7ea949179dc3f4588136a"
+  }
+]

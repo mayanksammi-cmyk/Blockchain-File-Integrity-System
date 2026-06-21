@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card p-3"><div class="small-muted">Tracked items</div><div class="fs-3 fw-bold">{{ total }}</div></div></div>
+  <div class="col-md-3"><div class="card p-3"><div class="small-muted">Intact</div><div class="fs-3 fw-bold text-success">{{ intact }}</div></div></div>
+  <div class="col-md-3"><div class="card p-3"><div class="small-muted">Tampered</div><div class="fs-3 fw-bold text-danger">{{ tampered }}</div></div></div>
+  <div class="col-md-3"><div class="card p-3"><div class="small-muted">Blockchain</div><div class="fs-6 fw-bold">{% if chain_valid %}<span class="text-success">Valid</span>{% else %}<span class="text-danger">Invalid</span>{% endif %}</div><div class="small-muted">{{ chain_message }}</div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-4 mb-4">
+      <h5 class="mb-3">Add File or Directory</h5>
+      <form method="post" action="{{ url_for('add') }}">
+        <div class="mb-3">
+          <label class="form-label">Absolute path</label>
+          <input name="path" class="form-control" placeholder="/etc/passwd or /path/to/folder" required>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="recursive" id="recursive">
+          <label class="form-check-label" for="recursive">Scan directory recursively</label>
+        </div>
+        <button class="btn btn-dark w-100">Add File</button>
+      </form>
+    </div>
+
+    <div class="card p-4">
+      <h5 class="mb-3">Remove tracked path</h5>
+      <form method="post" action="{{ url_for('remove') }}">
+        <div class="mb-3">
+          <label class="form-label">Path</label>
+          <input name="path" class="form-control" placeholder="/etc/passwd or /path/to/folder" required>
+        </div>
+        <button class="btn btn-outline-danger w-100">Remove</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Monitored Files</h5>
+        <button class="btn btn-primary btn-sm" onclick="verifyAll()">Verify Now</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Status</th>
+              <th>Baseline</th>
+              <th>Last Check</th>
+              <th>Blocks</th>
+              <th style="width: 230px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ item.path }}</div>
+                <div class="small-muted">Root: {{ item.root_path }}</div>
+              </td>
+              <td id="status-{{ item.id }}">
+                {% if item.status == 'intact' %}
+                  <span class="badge badge-soft-success">intact</span>
+                {% elif item.status == 'tampered' %}
+                  <span class="badge badge-soft-danger">tampered</span>
+                {% else %}
+                  <span class="badge badge-soft-secondary">unknown</span>
+                {% endif %}
+              </td>
+              <td class="small"><code>{{ item.baseline_hash[:18] }}…</code></td>
+              <td>{{ item.last_checked or "-" }}</td>
+              <td>{{ item.block_count }}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-sm btn-success" onclick="verifyRow({{ item.id }})">Verify Now</button>
+                  <a class="btn btn-sm btn-outline-dark" href="{{ url_for('history', item_id=item.id) }}">View History</a>
+                </div>
+                <div class="small-muted mt-2" id="note-{{ item.id }}">{{ item.note or '' }}</div>
+              </td>
+            </tr>
+          {% endfor %}
+          {% if not items %}
+            <tr><td colspan="6" class="text-center py-4 small-muted">No files tracked yet.</td></tr>
+          {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h5 class="mb-3">How it works</h5>
+      <ol class="mb-0">
+        <li>Add a file or directory path.</li>
+        <li>The system computes a SHA-256 baseline and writes it to the proof-of-work blockchain.</li>
+        <li>Use Verify Now to compare the current hash with the baseline.</li>
+        <li>If the file changes, the dashboard marks it as tampered.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+{% endblock %}

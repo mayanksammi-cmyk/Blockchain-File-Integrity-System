@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+    <div>
+      <h4 class="mb-1">Blockchain History</h4>
+      <div class="small-muted">{{ item.path }}</div>
+    </div>
+    <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Back</a>
+  </div>
+
+  <div class="mb-3">
+    {% if chain_valid %}
+      <span class="badge badge-soft-success">Blockchain valid</span>
+    {% else %}
+      <span class="badge badge-soft-danger">Blockchain invalid</span>
+    {% endif %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Index</th>
+          <th>Timestamp</th>
+          <th>File Hash</th>
+          <th>Previous Hash</th>
+          <th>Nonce</th>
+          <th>Block Hash</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in blocks %}
+        <tr>
+          <td>{{ block.index }}</td>
+          <td>{{ block.timestamp|ts }}</td>
+          <td class="small"><code>{{ block.file_hash[:18] }}…</code></td>
+          <td class="small"><code>{{ block.previous_hash[:18] }}…</code></td>
+          <td>{{ block.nonce }}</td>
+          <td class="small"><code>{{ block.block_hash[:18] }}…</code></td>
+          <td>{{ block.action }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="codebox mt-3"><pre class="mb-0">{{ blocks|tojson(indent=2) }}</pre></div>
+</div>
+{% endblock %}

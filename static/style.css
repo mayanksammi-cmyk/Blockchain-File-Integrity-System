@@ -1,0 +1,27 @@
+
+body {
+  background: #f5f7fb;
+}
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.card {
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 30px rgba(31, 41, 55, 0.08);
+}
+.badge-soft-success { background: #e7f8ee; color: #126b3b; }
+.badge-soft-danger { background: #fde8e8; color: #9b1c1c; }
+.badge-soft-warning { background: #fff4db; color: #8a5a00; }
+.badge-soft-secondary { background: #e5e7eb; color: #374151; }
+.codebox {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-radius: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: .9rem;
+}
+.small-muted { color: #6b7280; font-size: .92rem; }
+.table > :not(caption) > * > * { vertical-align: middle; }
